@@ -1,0 +1,55 @@
+{
+    "resourceType": "StructureDefinition",
+    "id": "809594",
+    "meta": {
+        "versionId": "1",
+        "lastUpdated": "2025-09-08T22:05:37.635+00:00",
+        "source": "#ct0vvxzanjvi3XDi"
+    },
+    "url": "http://example.org/fhir/StructureDefinition/MedicationRequestHospital",
+    "version": "1.0.0",
+    "name": "MedicationRequestHospital",
+    "status": "draft",
+    "description": "Perfil para estandarizar prescripciones en el Hospital Regional.",
+    "fhirVersion": "5.0.0",
+    "kind": "resource",
+    "abstract": false,
+    "type": "MedicationRequest",
+    "baseDefinition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest",
+    "derivation": "constraint",
+    "differential": {
+        "element": [
+            {
+                "id": "MedicationRequest.extension:nivelUrgencia",
+                "path": "MedicationRequest.extension",
+                "sliceName": "nivelUrgencia",
+                "type": [
+                    {
+                        "code": "Extension",
+                        "profile": [
+                            "http://example.org/fhir/StructureDefinition/nivelUrgencia"
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "MedicationRequest.medication.concept",
+                "path": "MedicationRequest.medication.concept",
+                "binding": {
+                    "strength": "required",
+                    "valueSet": "http://example.org/fhir/ValueSet/farmacosLocales"
+                }
+            },
+            {
+                "id": "MedicationRequest.authoredOn",
+                "path": "MedicationRequest.authoredOn",
+                "min": 1
+            },
+            {
+                "id": "MedicationRequest.requester",
+                "path": "MedicationRequest.requester",
+                "min": 1
+            }
+        ]
+    }
+}
