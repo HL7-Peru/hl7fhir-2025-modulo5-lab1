@@ -1,0 +1,52 @@
+{
+    "resourceType": "StructureDefinition",
+    "id": "809591",
+    "meta": {
+        "versionId": "1",
+        "lastUpdated": "2025-09-08T21:56:51.148+00:00",
+        "source": "#bIrdehLcK6Lmnszd"
+    },
+    "url": "http://example.org/fhir/StructureDefinition/nivelUrgencia",
+    "name": "NivelUrgencia",
+    "status": "draft",
+    "fhirVersion": "5.0.0",
+    "kind": "complex-type",
+    "abstract": false,
+    "context": [
+        {
+            "type": "element",
+            "expression": "MedicationRequest"
+        }
+    ],
+    "type": "Extension",
+    "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+    "derivation": "constraint",
+    "differential": {
+        "element": [
+            {
+                "id": "Extension.extension",
+                "path": "Extension.extension",
+                "max": "0"
+            },
+            {
+                "id": "Extension.url",
+                "path": "Extension.url",
+                "fixedUri": "http://example.org/fhir/StructureDefinition/nivelUrgencia"
+            },
+            {
+                "id": "Extension.value[x]",
+                "path": "Extension.value[x]",
+                "type": [
+                    {
+                        "code": "code",
+                        "profile": [
+                            "normal",
+                            "prioritario",
+                            "emergencia "
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}
