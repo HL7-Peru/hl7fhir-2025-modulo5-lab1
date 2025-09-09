@@ -1,0 +1,56 @@
+{
+    "resourceType": "StructureDefinition",
+    "id": "809650",
+    "meta": {
+        "versionId": "1",
+        "lastUpdated": "2025-09-09T07:30:34.896+00:00",
+        "source": "#o8szKX7rGrSNMJfv"
+    },
+    "url": "https://example.org/fhir/StructureDefinition/MedicationRequestHospital",
+    "version": "1.0.0",
+    "name": "MedicationRequestHospital",
+    "status": "draft",
+    "description": "Perfil para estandarizar prescripciones en el Hospital Regional.",
+    "fhirVersion": "5.0.0",
+    "kind": "resource",
+    "abstract": false,
+    "type": "MedicationRequest",
+    "baseDefinition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest",
+    "derivation": "constraint",
+    "differential": {
+        "element": [
+            {
+                "id": "MedicationRequest.extension:myExtensionNivelUrgencia",
+                "path": "MedicationRequest.extension",
+                "sliceName": "myExtensionNivelUrgencia",
+                "type": [
+                    {
+                        "code": "Extension",
+                        "profile": [
+                            "http://example.org/fhir/StructureDefinition/MyExtensionNivelUrgencia"
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "MedicationRequest.medication.concept",
+                "path": "MedicationRequest.medication.concept",
+                "min": 1,
+                "binding": {
+                    "strength": "required",
+                    "valueSet": "http://hl7peru.org/fhir/ValueSet/vs-basic-farm-diego"
+                }
+            },
+            {
+                "id": "MedicationRequest.authoredOn",
+                "path": "MedicationRequest.authoredOn",
+                "min": 1
+            },
+            {
+                "id": "MedicationRequest.requester",
+                "path": "MedicationRequest.requester",
+                "min": 1
+            }
+        ]
+    }
+}
