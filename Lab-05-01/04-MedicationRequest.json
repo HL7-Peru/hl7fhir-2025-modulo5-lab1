@@ -1,0 +1,32 @@
+{
+  "resourceType": "MedicationRequest",
+  "meta": {
+    "profile": [
+      "https://example.org/fhir/StructureDefinition/MedicationRequestHospital"
+    ]
+  },
+  "status": "active",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://hl7peru.org/fhir/CodeSystem/local-farm-diego",
+        "code": "F003",
+        "display": "Amoxicilina 500mg"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/809229"
+  },
+  "authoredOn": "2025-09-09T09:00:00Z",
+  "requester": {
+    "reference": "Practitioner/809230"
+  },
+  "extension": [
+    {
+      "url": "http://example.org/fhir/StructureDefinition/MyExtensionNivelUrgencia",
+      "valueCode": "emergencia"
+    }
+  ]
+}
