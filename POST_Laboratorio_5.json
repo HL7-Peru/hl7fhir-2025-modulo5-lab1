@@ -1,0 +1,54 @@
+{
+  "resourceType": "StructureDefinition",
+  "url": "http://example.org/fhir/StructureDefinition/MedicactionRequesHospital",
+  "version": "1.0.0",
+  "name": "MedicationRequestHospital",
+  "status": "draft",
+  "description": "Perfil para estandarizar prescripciones en el Hospital Regional.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "MedicationRequest",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+     {
+"id": "MedicationRequest",
+"path": "MedicationRequest",
+"definition": "Perfil para estandarizar prescripciones en el Hospital Regional."
+},
+ {
+"id": "MedicationRequest.extension:nivelUrgenciaManuelGonzales",
+"path": "MedicationRequest.extension",
+"sliceName": "nivelUrgenciaManuelGonzales",
+ "type": [
+ {
+"code": "Extension",
+ "profile": [
+"https://example.org/fhir/StructureDefinition/nivelUrgenciaManuelGonzales"
+]
+}
+]
+},
+ {
+"id": "MedicationRequest.medication.concept",
+"path": "MedicationRequest.medication.concept",
+ "binding": {
+"strength": "required",
+"valueSet": "http://example.com/fhir/codesystem/medicamentos"
+}
+},
+ {
+"id": "MedicationRequest.authoredOn",
+"path": "MedicationRequest.authoredOn",
+"min": 1
+},
+ {
+"id": "MedicationRequest.requester",
+"path": "MedicationRequest.requester",
+"min": 1
+}
+]
+}
+}
